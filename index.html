@@ -1,0 +1,41 @@
+<div class="panel">
+    <div class="column">
+        <h3>🤖 Hareket & Aksiyon</h3>
+        <button class="btn gold" onclick="gonder('elmas_kaz')">💎 Elmas Bul & KAZ</button>
+        <button class="btn blue" onclick="gonder('takip_et')">🏃‍♂️ Takip Modu</button>
+        <button class="btn red" onclick="gonder('dur')">🛑 Hepsini Durdur</button>
+    </div>
+
+    <div class="column">
+        <h3>💬 Sunucuyla Konuş</h3>
+        <input type="text" id="chatMsg" placeholder="Mesaj yaz...">
+        <button class="btn green" onclick="mesajGonder()">Gönder</button>
+        
+        <h3>🎒 Envanter</h3>
+        <div id="invList" style="font-size: 12px; color: #aaa;">Yükleniyor...</div>
+    </div>
+</div>
+
+<script>
+    const socket = io();
+    function gonder(t) { socket.emit('komut', {tip: t}); }
+    
+    function mesajGonder() {
+        const msg = document.getElementById('chatMsg').value;
+        socket.emit('komut', {tip: 'mesaj_at', val: msg});
+        document.getElementById('chatMsg').value = '';
+    }
+
+    socket.on('envanter_guncelle', (items) => {
+        document.getElementById('invList').innerHTML = items.join('<br>') || 'Envanter boş.';
+    });
+</script>
+
+<style>
+    .panel { display: flex; justify-content: space-around; background: #1e1e1e; padding: 20px; border-radius: 20px; }
+    .column { flex: 1; margin: 10px; padding: 15px; background: #2b2b2b; border-radius: 15px; }
+    .gold { background: linear-gradient(45deg, #ffd700, #ffa500); color: black; }
+    .green { background: #2ecc71; }
+    /* Butonlara hover efektleri ekleyerek sunumda şık durmasını sağlayabilirsin */
+    .btn:hover { filter: brightness(1.2); transform: translateY(-2px); }
+</style>
